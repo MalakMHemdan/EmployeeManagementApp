@@ -1,0 +1,15 @@
+CREATE TABLE Departments (
+    DepartmentID INT PRIMARY KEY IDENTITY,
+    DepartmentName NVARCHAR(100) NOT NULL
+);
+
+CREATE TABLE Employees (
+    EmployeeID INT PRIMARY KEY IDENTITY,
+    EmployeeName NVARCHAR(100) NOT NULL,
+    DepartmentID INT,
+    CONSTRAINT FK_Employees_Departments FOREIGN KEY (DepartmentID)
+        REFERENCES Departments(DepartmentID)
+        ON DELETE CASCADE
+);
+
+
